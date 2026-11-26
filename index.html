@@ -593,13 +593,12 @@
             display: block;
         }
 
-        /* --- GALERÍA CORREGIDA --- */
+        /* --- GALERÍA --- */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
             margin-bottom: 2rem;
-            align-items: start;
         }
         .gallery-card {
             background: var(--bg-card);
@@ -643,13 +642,12 @@
             backdrop-filter: blur(4px);
         }
 
-        /* Contenedor adaptable para que imágenes/videos no se recorten ni salgan negros */
         .gallery-media-wrapper {
             position: relative;
             width: 100%;
             aspect-ratio: 4/5;
             overflow: hidden;
-            background: radial-gradient(circle at center, #1b1e2b 0%, #0d0f17 100%);
+            background: #0d0f17;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -664,28 +662,14 @@
         }
         .gallery-card:hover .gallery-media-wrapper img,
         .gallery-card:hover .gallery-media-wrapper video {
-            transform: scale(1.03);
-        }
-        .gallery-fallback {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            padding: 1.5rem;
-            text-align: center;
-        }
-        .gallery-fallback i {
-            font-size: 2.2rem;
-            color: var(--primary-red);
+            transform: scale(1.04);
         }
         .gallery-card-body {
-            padding: 1.25rem;
+            padding: 1.5rem;
             display: flex;
             flex-direction: column;
             gap: 1rem;
+            flex-grow: 1;
             justify-content: center;
         }
         .gallery-overlay {
@@ -701,7 +685,7 @@
         }
         .gallery-replace-btn,
         .gallery-delete-btn {
-            background: rgba(0,0,0,0.75);
+            background: rgba(0,0,0,0.7);
             border: none;
             color: #fff;
             width: 32px;
@@ -1490,7 +1474,7 @@
                 <input type="text" id="modalImgUrl" placeholder="https://..." />
                 <div class="file-input-wrap">
                     <button type="button" id="uploadUploadcareBtn" class="btn-primary" style="font-size:0.9rem;padding:0.5rem 1.2rem;width:100%;justify-content:center;">
-                        <i class="fa-solid fa-cloud-upload-alt"></i> Subir archivo con Uploadcare
+                        <i class="fa-solid fa-cloud-upload-alt"></i> Subir imagen con Uploadcare
                     </button>
                 </div>
             </div>
@@ -1795,14 +1779,10 @@
             const dbUrl = CONFIG.FIREBASE_URL + 'contenido.json';
             const galleryUrl = CONFIG.FIREBASE_URL + 'galeria_items.json';
 
-            function formatUploadcareUrl(url) {
+            // Mantiene intacta la URL original tal como está guardada en Firebase
+            function cleanUrl(url) {
                 if (!url) return '';
-                let cleanUrl = String(url).trim();
-                // Asegurar slash final solo si es una URL base de UUID de Uploadcare sin nombre de archivo
-                if (/^https?:\/\/ucarecdn\.com\/[a-z0-9-]+$/i.test(cleanUrl)) {
-                    cleanUrl += '/';
-                }
-                return cleanUrl;
+                return String(url).trim();
             }
 
             function checkIsVideo(url, mimeType) {
@@ -1832,7 +1812,7 @@
                         const container = document.getElementById('hero_media_container');
                         if (container) {
                             container.innerHTML = '';
-                            const src = formatUploadcareUrl(entry.src);
+                            const src = cleanUrl(entry.src);
                             const isVid = entry.type === 'video' || checkIsVideo(src);
                             if (isVid) {
                                 const video = document.createElement('video');
@@ -1847,7 +1827,9 @@
                                 video.style.height = '100%';
                                 video.style.objectFit = 'cover';
                                 container.appendChild(video);
-                                video.play().catch(() => {});
+                                setTimeout(() => {
+                                    video.play().catch(() => {});
+                                }, 100);
                             } else {
                                 const img = document.createElement('img');
                                 img.src = src;
@@ -1863,7 +1845,7 @@
 
                     if (entry.img && entry.imgTarget) {
                         const imgEl = document.getElementById(entry.imgTarget);
-                        if (imgEl) imgEl.src = formatUploadcareUrl(entry.img);
+                        if (imgEl) imgEl.src = cleanUrl(entry.img);
                     }
                     if (entry.text1 && entry.textTarget1) {
                         const el = document.getElementById(entry.textTarget1);
@@ -1900,31 +1882,20 @@
                         }
                     }
                 }
-                setupVideoPlayback();
+                setupVideos();
             }
 
-            // Reproducción confiable de videos sin quedarse en pantalla negra
-            function setupVideoPlayback() {
+            function setupVideos() {
                 const videos = document.querySelectorAll('video');
-                videos.forEach(video => {
-                    video.muted = true;
-                    video.defaultMuted = true;
-                    video.loop = true;
-                    video.playsInline = true;
-                    video.setAttribute('muted', '');
-                    video.setAttribute('playsinline', '');
-                    video.setAttribute('webkit-playsinline', '');
-                    video.preload = 'auto';
-
-                    const tryPlay = () => {
-                        if (video.paused) {
-                            video.play().catch(() => {});
-                        }
-                    };
-
-                    video.addEventListener('loadeddata', tryPlay);
-                    video.addEventListener('canplay', tryPlay);
-                    tryPlay();
+                videos.forEach(v => {
+                    v.preload = 'auto';
+                    v.muted = true;
+                    v.defaultMuted = true;
+                    v.loop = true;
+                    v.setAttribute('muted', '');
+                    v.setAttribute('playsinline', '');
+                    v.setAttribute('webkit-playsinline', '');
+                    v.play().catch(() => {});
                 });
             }
 
@@ -1962,19 +1933,13 @@
                 let html = '';
                 items.forEach((item, index) => {
                     if (!item || !item.src) return;
-                    const validSrc = formatUploadcareUrl(item.src);
+                    const validSrc = cleanUrl(item.src);
                     const isVideo = item.type === 'video' || checkIsVideo(validSrc, item.mimeType);
-                    
-                    // Sin onerror reemplazando por dj michael.jpg para evitar repeticiones
                     const mediaTag = isVideo
-                        ? `<video src="${validSrc}#t=0.1" autoplay loop muted playsinline webkit-playsinline preload="auto" controlsList="nodownload"></video>`
-                        : `<img src="${validSrc}" alt="Evento DJ Michael ${index + 1}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                           <div class="gallery-fallback" style="display:none;">
-                               <i class="fa-solid fa-photo-film"></i>
-                               <span>Archivo no disponible</span>
-                           </div>`;
+                        ? `<video src="${validSrc}" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>`
+                        : `<img src="${validSrc}" alt="Galería ${index+1}" loading="lazy" />`;
                     
-                    const whatsappMsg = encodeURIComponent(`Hola DJ Michael, quiero consultar el precio de este montaje de la galería (Ítem #${index + 1})`);
+                    const whatsappMsg = encodeURIComponent(`Hola DJ Michael, quiero consultar el precio de este elemento de la galería (Ítem #${index + 1})`);
 
                     html += `
                         <div class="gallery-card edit-container" data-index="${index}" draggable="${isEditMode}">
@@ -1986,7 +1951,7 @@
                                 </div>
                             </div>
                             <div class="gallery-card-body">
-                                <a href="https://wa.me/595994608163?text=${whatsappMsg}" class="btn-primary" style="text-align:center;justify-content:center;font-size:0.9rem;padding:0.65rem 1rem;" target="_blank">
+                                <a href="https://wa.me/595994608163?text=${whatsappMsg}" class="btn-primary" style="text-align:center;justify-content:center;font-size:0.9rem;padding:0.6rem 1rem;" target="_blank">
                                     <i class="fa-brands fa-whatsapp"></i> Consultar Precio
                                 </a>
                             </div>
@@ -1994,7 +1959,7 @@
                     `;
                 });
                 grid.innerHTML = html;
-                setupVideoPlayback();
+                setupVideos();
                 attachGalleryEvents();
                 initDragAndDrop();
             }
@@ -2097,7 +2062,7 @@
                 });
                 dialog.done(function(fileInfo) {
                     if (fileInfo && fileInfo.cdnUrl) {
-                        const url = formatUploadcareUrl(fileInfo.cdnUrl);
+                        const url = cleanUrl(fileInfo.cdnUrl);
                         const mimeType = fileInfo.mimeType || '';
                         const isVideo = checkIsVideo(url, mimeType) || (fileInfo.isImage === false);
                         const type = isVideo ? 'video' : 'image';
@@ -2137,7 +2102,7 @@
                                 return getGalleryItems().then(items => {
                                     fileInfos.forEach(info => {
                                         if (!info || !info.cdnUrl) return;
-                                        const url = formatUploadcareUrl(info.cdnUrl);
+                                        const url = cleanUrl(info.cdnUrl);
                                         const isVideo = checkIsVideo(url, info.mimeType) || (info.isImage === false);
                                         items.push({
                                             src: url,
@@ -2213,7 +2178,7 @@
 
             function saveCurrentEdit() {
                 if (!currentEditKey) return;
-                const imgValue = formatUploadcareUrl(modalImgUrl.value.trim());
+                const imgValue = cleanUrl(modalImgUrl.value);
                 const text1 = modalText1.value.trim();
                 const text2 = modalText2.value.trim();
                 const text3 = modalText3.value.trim();
@@ -2255,7 +2220,7 @@
                 });
                 dialog.done(function(fileInfo) {
                     if (fileInfo && fileInfo.cdnUrl) {
-                        const formattedUrl = formatUploadcareUrl(fileInfo.cdnUrl);
+                        const formattedUrl = cleanUrl(fileInfo.cdnUrl);
                         modalImgPreview.src = formattedUrl;
                         modalImgUrl.value = formattedUrl;
                     }
@@ -2263,7 +2228,7 @@
             });
 
             modalImgUrl.addEventListener('input', function() {
-                modalImgPreview.src = formatUploadcareUrl(this.value);
+                modalImgPreview.src = cleanUrl(this.value);
             });
 
             editToggleBtn.addEventListener('click', function() {
