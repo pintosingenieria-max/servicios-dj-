@@ -593,7 +593,6 @@
             display: block;
         }
 
-        /* --- GALERÍA --- */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -614,6 +613,7 @@
             box-shadow: 0 20px 40px rgba(0,0,0,0.6);
         }
         
+        /* Estilos específicos para cuando el Modo Edición está activo */
         .edit-mode .gallery-card {
             cursor: grab;
             position: relative;
@@ -621,6 +621,7 @@
         .edit-mode .gallery-card:active {
             cursor: grabbing;
         }
+        /* Indicador visual de arrastre en modo edición */
         .edit-mode .gallery-card::before {
             content: "\f58d";
             font-family: "Font Awesome 6 Free";
@@ -645,24 +646,21 @@
         .gallery-media-wrapper {
             position: relative;
             width: 100%;
-            aspect-ratio: 4/5;
+            aspect-ratio: 1/1;
             overflow: hidden;
-            background: #0d0f17;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: #000;
         }
         .gallery-media-wrapper img,
         .gallery-media-wrapper video {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
             transition: transform 0.5s ease;
             display: block;
         }
         .gallery-card:hover .gallery-media-wrapper img,
         .gallery-card:hover .gallery-media-wrapper video {
-            transform: scale(1.04);
+            transform: scale(1.06);
         }
         .gallery-card-body {
             padding: 1.5rem;
@@ -670,7 +668,7 @@
             flex-direction: column;
             gap: 1rem;
             flex-grow: 1;
-            justify-content: center;
+            justify-content: space-between;
         }
         .gallery-overlay {
             position: absolute;
@@ -793,6 +791,126 @@
             transform: translateY(-4px);
             box-shadow: 0 10px 30px rgba(0, 242, 254, 0.08);
         }
+        .event-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        .event-type-badge {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .event-status {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .status-confirmado {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--badge-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .status-pendiente {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--badge-yellow);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        .status-finalizado {
+            background: rgba(148, 163, 184, 0.15);
+            color: var(--text-muted);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+        .event-card-body h3 { font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem; }
+        .event-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+        .event-detail-item i { width: 16px; color: var(--primary-red); }
+        .event-finance {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 0.8rem;
+            border-radius: 12px;
+            margin-top: 0.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+        .finance-item span { display: block; color: var(--text-muted); font-size: 0.75rem; }
+        .finance-item strong { color: #fff; font-size: 0.95rem; }
+        .finance-saldo strong { color: var(--accent-cyan); }
+        .event-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 6px;
+            transition: transform 0.2s;
+        }
+        .btn-delete:hover { transform: scale(1.2); }
+
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .search-box { flex: 1; min-width: 250px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .form-group label i { color: var(--primary-red); }
+        .form-control {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 12px rgba(255, 30, 67, 0.25);
+        }
+        select.form-control option { background: #141724; color: #fff; }
 
         .contact-card {
             background: linear-gradient(135deg, rgba(20, 24, 38, 0.95) 0%, rgba(12, 14, 22, 0.98) 100%);
@@ -1005,6 +1123,7 @@
             .hero-cta { justify-content: center; }
             .hero-stats { justify-content: center; }
             .led-container { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 768px) {
@@ -1038,6 +1157,8 @@
             .contact-card h2 { font-size: 2.2rem; }
             .gallery-grid { grid-template-columns: 1fr 1fr; }
             .upgrades-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group[style*="span 2"] { grid-column: span 1 !important; }
         }
 
         @media (max-width: 480px) {
@@ -1511,7 +1632,6 @@
 
         let isAuthorized = false;
         let pendingRedirectUrl = null;
-        let pendingPasswordCallback = null;
 
         // --- MODAL DE CONTRASEÑA PERSONALIZADO ---
         const passwordModal = document.getElementById('passwordModal');
@@ -1540,10 +1660,6 @@
                 if (pendingRedirectUrl) {
                     window.location.href = pendingRedirectUrl;
                     pendingRedirectUrl = null;
-                } else if (typeof pendingPasswordCallback === 'function') {
-                    const cb = pendingPasswordCallback;
-                    pendingPasswordCallback = null;
-                    cb();
                 }
             } else {
                 passwordError.style.display = 'block';
@@ -1555,7 +1671,6 @@
         passwordCancelBtn.addEventListener('click', function() {
             closePasswordModal();
             pendingRedirectUrl = null;
-            pendingPasswordCallback = null;
         });
 
         passwordInput.addEventListener('keydown', function(e) {
@@ -1571,7 +1686,6 @@
             if (e.target === this) {
                 closePasswordModal();
                 pendingRedirectUrl = null;
-                pendingPasswordCallback = null;
             }
         });
 
@@ -1580,7 +1694,6 @@
                 if (typeof callback === 'function') callback();
                 return true;
             }
-            pendingPasswordCallback = callback;
             showPasswordModal();
             return false;
         }
@@ -1779,16 +1892,19 @@
             const dbUrl = CONFIG.FIREBASE_URL + 'contenido.json';
             const galleryUrl = CONFIG.FIREBASE_URL + 'galeria_items.json';
 
-            // Mantiene intacta la URL original tal como está guardada en Firebase
-            function cleanUrl(url) {
+            function formatUploadcareUrl(url) {
                 if (!url) return '';
-                return String(url).trim();
+                let cleanUrl = String(url).trim();
+                if (cleanUrl.includes('ucarecdn.com') && !cleanUrl.endsWith('/')) {
+                    cleanUrl += '/';
+                }
+                return cleanUrl;
             }
 
             function checkIsVideo(url, mimeType) {
                 if (mimeType && mimeType.startsWith('video/')) return true;
                 if (!url) return false;
-                return /\.(mp4|webm|ogg|mov|m4v|avi|mkv)($|\?|\/)/i.test(url) || url.includes('/video/');
+                return /\.(mp4|webm|ogg|mov|m4v|avi|mkv)($|\?)/i.test(url) || url.includes('/video/');
             }
 
             function loadContentFromFirebase() {
@@ -1812,7 +1928,7 @@
                         const container = document.getElementById('hero_media_container');
                         if (container) {
                             container.innerHTML = '';
-                            const src = cleanUrl(entry.src);
+                            const src = formatUploadcareUrl(entry.src);
                             const isVid = entry.type === 'video' || checkIsVideo(src);
                             if (isVid) {
                                 const video = document.createElement('video');
@@ -1822,7 +1938,7 @@
                                 video.muted = true;
                                 video.playsInline = true;
                                 video.setAttribute('webkit-playsinline', 'true');
-                                video.preload = 'auto';
+                                video.preload = 'metadata';
                                 video.style.width = '100%';
                                 video.style.height = '100%';
                                 video.style.objectFit = 'cover';
@@ -1845,7 +1961,7 @@
 
                     if (entry.img && entry.imgTarget) {
                         const imgEl = document.getElementById(entry.imgTarget);
-                        if (imgEl) imgEl.src = cleanUrl(entry.img);
+                        if (imgEl) imgEl.src = formatUploadcareUrl(entry.img);
                     }
                     if (entry.text1 && entry.textTarget1) {
                         const el = document.getElementById(entry.textTarget1);
@@ -1882,20 +1998,50 @@
                         }
                     }
                 }
-                setupVideos();
+                setupVideoObserver();
             }
 
-            function setupVideos() {
+            let videoObserver = null;
+
+            function setupVideoObserver() {
+                if (videoObserver) {
+                    videoObserver.disconnect();
+                    videoObserver = null;
+                }
+
                 const videos = document.querySelectorAll('video');
+                if (videos.length === 0) return;
+
                 videos.forEach(v => {
-                    v.preload = 'auto';
+                    v.preload = 'metadata';
                     v.muted = true;
-                    v.defaultMuted = true;
-                    v.loop = true;
-                    v.setAttribute('muted', '');
                     v.setAttribute('playsinline', '');
                     v.setAttribute('webkit-playsinline', '');
-                    v.play().catch(() => {});
+                });
+
+                const options = {
+                    root: null,
+                    rootMargin: '0px 0px -50px 0px',
+                    threshold: 0.1
+                };
+
+                videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        const video = entry.target;
+                        if (entry.isIntersecting) {
+                            if (video.paused) {
+                                video.play().catch(() => {});
+                            }
+                        } else {
+                            if (!video.paused) {
+                                video.pause();
+                            }
+                        }
+                    });
+                }, options);
+
+                videos.forEach(video => {
+                    videoObserver.observe(video);
                 });
             }
 
@@ -1928,16 +2074,17 @@
                             No hay elementos en la galería. ¡Añade fotos o videos!
                         </div>
                     `;
+                    setupVideoObserver();
                     return;
                 }
                 let html = '';
                 items.forEach((item, index) => {
                     if (!item || !item.src) return;
-                    const validSrc = cleanUrl(item.src);
+                    const validSrc = formatUploadcareUrl(item.src);
                     const isVideo = item.type === 'video' || checkIsVideo(validSrc, item.mimeType);
                     const mediaTag = isVideo
-                        ? `<video src="${validSrc}" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>`
-                        : `<img src="${validSrc}" alt="Galería ${index+1}" loading="lazy" />`;
+                        ? `<video src="${validSrc}" autoplay loop muted playsinline webkit-playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;background:#000;display:block;"></video>`
+                        : `<img src="${validSrc}" alt="Galería ${index+1}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.src='dj michael.jpg';" />`;
                     
                     const whatsappMsg = encodeURIComponent(`Hola DJ Michael, quiero consultar el precio de este elemento de la galería (Ítem #${index + 1})`);
 
@@ -1950,7 +2097,7 @@
                                     <button class="gallery-delete-btn" data-index="${index}" title="Eliminar"><i class="fa-solid fa-trash-can"></i></button>
                                 </div>
                             </div>
-                            <div class="gallery-card-body">
+                            <div class="gallery-card-body" style="justify-content:center;">
                                 <a href="https://wa.me/595994608163?text=${whatsappMsg}" class="btn-primary" style="text-align:center;justify-content:center;font-size:0.9rem;padding:0.6rem 1rem;" target="_blank">
                                     <i class="fa-brands fa-whatsapp"></i> Consultar Precio
                                 </a>
@@ -1959,11 +2106,12 @@
                     `;
                 });
                 grid.innerHTML = html;
-                setupVideos();
+                setupVideoObserver();
                 attachGalleryEvents();
                 initDragAndDrop();
             }
 
+            // Implementación nativa de Drag and Drop para reorganizar tarjetas de la galería
             let draggedCard = null;
 
             function initDragAndDrop() {
@@ -1981,11 +2129,12 @@
                         setTimeout(() => this.style.opacity = '0.4', 0);
                     });
 
-                    card.addEventListener('dragend', function() {
+                    card.addEventListener('dragend', function(e) {
                         if (!isEditMode) return;
                         this.style.opacity = '1';
                         draggedCard = null;
                         
+                        // Recoger el nuevo orden y guardarlo en Firebase
                         const updatedCards = grid.querySelectorAll('.gallery-card');
                         let newItemsOrder = [];
                         
@@ -1997,6 +2146,7 @@
                                 }
                             });
                             saveGalleryItems(newItemsOrder).then(() => {
+                                // Re-renderizar para actualizar índices de datos
                                 getGalleryItems().then(renderGalleryItems);
                             });
                         });
@@ -2012,6 +2162,7 @@
                         if (!isEditMode) return;
                         e.preventDefault();
                         if (draggedCard && draggedCard !== this) {
+                            // Insertar antes o después dependiendo de la posición del cursor
                             const rect = this.getBoundingClientRect();
                             const next = (e.clientX - rect.left) > (rect.width / 2);
                             if (next) {
@@ -2062,7 +2213,7 @@
                 });
                 dialog.done(function(fileInfo) {
                     if (fileInfo && fileInfo.cdnUrl) {
-                        const url = cleanUrl(fileInfo.cdnUrl);
+                        const url = formatUploadcareUrl(fileInfo.cdnUrl);
                         const mimeType = fileInfo.mimeType || '';
                         const isVideo = checkIsVideo(url, mimeType) || (fileInfo.isImage === false);
                         const type = isVideo ? 'video' : 'image';
@@ -2102,7 +2253,7 @@
                                 return getGalleryItems().then(items => {
                                     fileInfos.forEach(info => {
                                         if (!info || !info.cdnUrl) return;
-                                        const url = cleanUrl(info.cdnUrl);
+                                        const url = formatUploadcareUrl(info.cdnUrl);
                                         const isVideo = checkIsVideo(url, info.mimeType) || (info.isImage === false);
                                         items.push({
                                             src: url,
@@ -2135,8 +2286,8 @@
                 let currentImg = '';
                 if (imgTarget) {
                     const el = document.getElementById(imgTarget);
-                    if (el && (el.tagName === 'IMG' || el.tagName === 'VIDEO')) {
-                        currentImg = el.src;
+                    if (el) {
+                        if (el.tagName === 'IMG' || el.tagName === 'VIDEO') currentImg = el.src;
                     }
                 } else if (key === 'hero_media') {
                     const container = document.getElementById('hero_media_container');
@@ -2178,7 +2329,7 @@
 
             function saveCurrentEdit() {
                 if (!currentEditKey) return;
-                const imgValue = cleanUrl(modalImgUrl.value);
+                const imgValue = formatUploadcareUrl(modalImgUrl.value.trim());
                 const text1 = modalText1.value.trim();
                 const text2 = modalText2.value.trim();
                 const text3 = modalText3.value.trim();
@@ -2220,7 +2371,7 @@
                 });
                 dialog.done(function(fileInfo) {
                     if (fileInfo && fileInfo.cdnUrl) {
-                        const formattedUrl = cleanUrl(fileInfo.cdnUrl);
+                        const formattedUrl = formatUploadcareUrl(fileInfo.cdnUrl);
                         modalImgPreview.src = formattedUrl;
                         modalImgUrl.value = formattedUrl;
                     }
@@ -2228,7 +2379,7 @@
             });
 
             modalImgUrl.addEventListener('input', function() {
-                modalImgPreview.src = cleanUrl(this.value);
+                modalImgPreview.src = formatUploadcareUrl(this.value);
             });
 
             editToggleBtn.addEventListener('click', function() {
@@ -2237,15 +2388,15 @@
                     isEditMode = false;
                     isAuthorized = false;
                     editToggleBtn.innerHTML = '<i class="fa-solid fa-pen"></i> Modo Edición';
-                    getGalleryItems().then(renderGalleryItems);
                 } else {
                     requirePassword(() => {
                         document.body.classList.add('edit-mode');
                         isEditMode = true;
                         editToggleBtn.innerHTML = '<i class="fa-solid fa-check"></i> Salir Edición';
-                        getGalleryItems().then(renderGalleryItems);
                     });
                 }
+                // Refrescar la galería para habilitar/deshabilitar el atributo draggable en las tarjetas
+                getGalleryItems().then(renderGalleryItems);
             });
 
             document.addEventListener('click', function(e) {
